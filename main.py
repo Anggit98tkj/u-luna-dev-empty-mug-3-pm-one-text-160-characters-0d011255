@@ -40,8 +40,10 @@ def validate(text: str) -> None:
     """Check the text against the gate before anything is written."""
     if not text.strip():
         raise ValueError("entry text must not be blank")
-    if "\n" in text:
+    if "\n" in text or "\t" in text:
         raise ValueError("entry text must be a single text message")
+    if text != text.strip() or "  " in text:
+        raise ValueError("entry text must not have stray whitespace")
     if len(text) > MAX_CHARACTERS:
         raise ValueError(
             f"entry text is {len(text)} characters, over the "
